@@ -179,10 +179,12 @@ func Link(ctx context.Context, storage driver.Driver, path string, args model.Li
 	if mode&driver.LinkCacheUA == driver.LinkCacheUA {
 		typeKey += "/" + args.Header.Get("User-Agent")
 	}
+	log.Info("[Link cache] typeKey: ", typeKey)
 	key := Key(storage, path)
 	if ol, exists := Cache.linkCache.GetType(key, typeKey); exists {
 		if ol.link.Expiration != nil ||
 			ol.link.SyncClosers.AcquireReference() || !ol.link.RequireReference {
+			log.Info("[Link cache] cache hit. typeKey: ", typeKey)
 			return ol.link, ol.obj, nil
 		}
 	}

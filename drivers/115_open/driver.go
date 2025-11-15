@@ -125,8 +125,10 @@ func (d *Open115) Link(ctx context.Context, file model.Obj, args model.LinkArgs)
 	if !ok {
 		return nil, fmt.Errorf("can't get link")
 	}
+	expiration := d.extractExpiration(u.URL.URL)
 	return &model.Link{
-		URL: u.URL.URL,
+		URL:        u.URL.URL,
+		Expiration: &expiration,
 		Header: http.Header{
 			"User-Agent": []string{ua},
 		},
@@ -370,3 +372,10 @@ func (d *Open115) GetDetails(ctx context.Context) (*model.StorageDetails, error)
 //}
 
 var _ driver.Driver = (*Open115)(nil)
+
+func (d *Open115) ResolveLinkCacheMode(_ string) driver.LinkCacheMode {
+	var mode driver.LinkCacheMode
+	mode |= driver.LinkCacheIP
+	mode |= driver.LinkCacheUA
+	return mode
+}
