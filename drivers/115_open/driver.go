@@ -10,13 +10,13 @@ import (
 
 	sdk "github.com/OpenListTeam/115-sdk-go"
 	"github.com/OpenListTeam/OpenList/v4/cmd/flags"
-	"github.com/OpenListTeam/OpenList/v4/drivers/base"
 	"github.com/OpenListTeam/OpenList/v4/internal/driver"
 	"github.com/OpenListTeam/OpenList/v4/internal/model"
 	"github.com/OpenListTeam/OpenList/v4/internal/op"
 	"github.com/OpenListTeam/OpenList/v4/internal/stream"
 	"github.com/OpenListTeam/OpenList/v4/pkg/http_range"
 	"github.com/OpenListTeam/OpenList/v4/pkg/utils"
+	log "github.com/sirupsen/logrus"
 	"golang.org/x/time/rate"
 )
 
@@ -106,9 +106,11 @@ func (d *Open115) Link(ctx context.Context, file model.Obj, args model.LinkArgs)
 	var ua string
 	if args.Header != nil {
 		ua = args.Header.Get("User-Agent")
+		log.Info("[115Open] Link User-agent ", ua)
 	}
 	if ua == "" {
-		ua = base.UserAgent
+		//ua = base.UserAgent
+		log.Info("[115Open] Link default User-agent ", ua)
 	}
 	obj, ok := file.(*Obj)
 	if !ok {
