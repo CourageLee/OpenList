@@ -73,7 +73,11 @@ func (d *Strm) convert2strmObjs(ctx context.Context, reqPath string, objs []mode
 				size = obj.GetSize()
 			} else if _, ok := d.supportSuffix[ext]; ok {
 				id = "strm"
-				name = strings.TrimSuffix(name, ext) + "strm"
+				if ext == "iso" {
+					name = name + ".strm"
+				} else {
+					name = strings.TrimSuffix(name, ext) + "strm"
+				}
 				size = int64(len(d.getLink(ctx, path)))
 			} else {
 				continue
